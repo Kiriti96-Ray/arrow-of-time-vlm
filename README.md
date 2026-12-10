@@ -1,0 +1,30 @@
+# Arrow of Time VLM
+
+A reproducible experiment on how decoder weight precision affects motion-direction judgments in Qwen2.5-VL-3B-Instruct. The input is video plus a natural-language question. Each source has a forward and reversed version, a motion question whose answer flips, and a shape question whose answer stays fixed.
+
+[Research plan](PLAN.md) · [Base model](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
+
+## Reproduce the synthetic pilot
+
+Use a fresh Python environment and install the requirements. A first run downloads the pinned 7.5 GB base checkpoint. The script selects CUDA, Apple MPS, or CPU. Keep train and evaluation seed ranges disjoint. Each training source supplies four labeled clip/question combinations.
+
+```bash
+python -m pip install -r requirements.txt
+python experiment.py eval --precision bf16 --start 0 --count 64 --out runs/teacher
+python experiment.py eval --precision bf16 --start 10000 --count 64 --out runs/bf16
+python experiment.py eval --precision nf4 --start 10000 --count 64 --out runs/nf4
+python experiment.py train --objective paired --teacher runs/teacher/scores.json --start 0 --count 64 --out runs/paired
+python experiment.py eval --adapter runs/paired/adapter --start 10000 --count 64 --out runs/tuned
+python analyze.py runs/bf16/scores.json runs/nf4/scores.json
+python analyze.py runs/nf4/scores.json runs/tuned/scores.json
+```
+
+Use `--objective ce` for ordinary supervised tuning or `--objective pointwise --teacher runs/teacher/scores.json` for per-clip margin distillation. The same examples, optimizer and parameter budget apply. Add `--first-frame` to an evaluation to repeat each clip's first frame in place of motion. The deterministic generator places one object on a plain background. Initial position can be predictive, so even perfect accuracy would need a static-frame control and testing on natural videos.
+
+## Quantization and adapter use
+
+Decoder attention and MLP linear weights are rounded blockwise to the NF4 codebook using one absolute-maximum scale per 64 weights. The reference implementation reconstructs these into BF16 for local matrix multiplication. The visual pathway, embeddings and output head retain BF16 precision. The stored PEFT adapter targets query and value projections in the final six language layers. Loading it on the original BF16 model changes the evaluated system. Use the default NF4 reconstruction in the evaluation command. No low-bit runtime memory or speedup claim follows from this pilot.
+
+Strict pair accuracy counts a source only when both directions are answered correctly. The evaluation scores retain per-source two-choice logit margins and correctness for paired comparisons. See the research plan for the real-video pilot, matched ablations and transfer protocol.
+
+Qwen model use and derivative weights are subject to the bundled [Qwen research license](LICENSE-QWEN).

@@ -1,0 +1,7 @@
+torch==2.13.0
+torchvision
+transformers==5.27.0
+peft==0.22.0
+accelerate
+Pillow
+numpy

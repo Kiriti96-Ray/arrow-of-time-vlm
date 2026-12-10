@@ -1,0 +1,170 @@
+"""Paired motion pilot for Qwen2.5-VL. Run from the repository root."""
+import argparse
+import json
+import random
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image, ImageDraw
+from peft import LoraConfig, PeftModel, get_peft_model
+from torch import nn
+from torch.nn import functional as F
+from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+from transformers.video_utils import VideoMetadata
+
+BASE = "Qwen/Qwen2.5-VL-3B-Instruct"
+REV = "66285546d2b821cf421d4f5eb2576359d3770cd3"
+# Standard NF4 reconstruction levels. Each contiguous 64-weight block has its own scale.
+LEVELS = [-1, -.6961928, -.52507305, -.3949175, -.28444138, -.18477343,
+          -.09105004, 0, .07958030, .16093020, .24611230, .33791524,
+          .44070983, .56261700, .72295684, 1]
+
+
+def scene(i):
+    rng = random.Random(i)
+    circle = bool(i % 2)
+    vertical = bool((i // 2) % 2)
+    backdrop = tuple(rng.randrange(20, 85) for _ in range(3))
+    fill = tuple(rng.randrange(155, 256) for _ in range(3))
+    radius = rng.randrange(9, 18)
+    cross = rng.randrange(32, 82)
+    start, end = rng.randrange(18, 27), rng.randrange(85, 95)
+    frames = []
+    for x in np.linspace(start, end, 8):
+        image = Image.new("RGB", (112, 112), backdrop)
+        draw = ImageDraw.Draw(image)
+        cx, cy = (cross, x) if vertical else (x, cross)
+        box = (cx - radius, cy - radius, cx + radius, cy + radius)
+        (draw.ellipse if circle else draw.rectangle)(box, fill=fill)
+        frames.append(np.asarray(image))
+    directions = ("up", "down") if vertical else ("left", "right")
+    return np.stack(frames), directions, ("circle" if circle else "square")
+
+
+@torch.no_grad()
+def nf4_roundtrip(model):
+    """Reference numerics, BF16-resident after reconstruction. No packed inference."""
+    levels = torch.tensor(LEVELS)
+    midpoints = (levels[1:] + levels[:-1]) / 2
+    for layer in model.model.language_model.layers:
+        for module in layer.modules():
+            if not isinstance(module, nn.Linear):
+                continue
+            flat = module.weight.view(-1)
+            for block in flat.split(1024 * 1024):
+                weights = block.float().view(-1, 64)
+                scale = weights.abs().amax(1, keepdim=True).clamp_min(1e-12)
+                indices = torch.bucketize(weights / scale, midpoints)
+                block.copy_((levels[indices] * scale).reshape(-1))
+
+
+def inputs(processor, i, question_type, device, first_frame=False):
+    frames, directions, shape = scene(i)
+    if question_type == "motion":
+        question = "In which direction does the shape move across the screen?"
+        choices = list(directions)
+        correct = [directions[1], directions[0]]
+    else:
+        question = "Which shape is moving?"
+        choices = ["circle", "square"]
+        correct = [shape, shape]
+    if (i // 4) % 2:
+        choices.reverse()
+    question += f" A: {choices[0]}. B: {choices[1]}. Answer with A or B."
+    prompt = processor.apply_chat_template([{"role": "user", "content": [
+        {"type": "video"}, {"type": "text", "text": question}]}],
+        tokenize=False, add_generation_prompt=True)
+    clips = [frames, frames[::-1].copy()]
+    if first_frame:
+        clips = [np.repeat(clip[:1], 8, axis=0) for clip in clips]
+    meta = [VideoMetadata(total_num_frames=8, fps=4, frames_indices=list(range(8))) for _ in clips]
+    data = processor(text=[prompt, prompt], videos=clips, video_metadata=meta,
+                     do_sample_frames=False, size={"shortest_edge": 112**2, "longest_edge": 112**2},
+                     cap_pixels_per_frame=False,
+                     return_tensors="pt")
+    return data.to(device), torch.tensor([choices.index(c) for c in correct], device=device)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("mode", choices=["eval", "train"])
+    p.add_argument("--precision", choices=["bf16", "nf4"], default="nf4")
+    p.add_argument("--objective", choices=["ce", "paired", "pointwise"], default="ce")
+    p.add_argument("--teacher", type=Path)
+    p.add_argument("--adapter")
+    p.add_argument("--first-frame", action="store_true", help="Repeat the initial frame eight times")
+    p.add_argument("--start", type=int, required=True)
+    p.add_argument("--count", type=int, required=True)
+    p.add_argument("--epochs", type=int, default=1)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    torch.manual_seed(17)
+    torch.set_num_threads(8)
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    processor = AutoProcessor.from_pretrained(BASE, revision=REV)
+    model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+        BASE, revision=REV, dtype=torch.bfloat16, attn_implementation="eager")
+    if a.precision == "nf4":
+        nf4_roundtrip(model)
+    model.requires_grad_(False).to(device)
+    train = a.mode == "train"
+    if train:
+        layers = len(model.model.language_model.layers)
+        config = LoraConfig(r=8, lora_alpha=16, target_modules=r"model\.language_model\.layers\.(%s)\.self_attn\.(q_proj|v_proj)" %
+                            "|".join(map(str, range(layers-6, layers))))
+        model = get_peft_model(model, config)
+        optimizer = torch.optim.AdamW([w for w in model.parameters() if w.requires_grad], lr=0.0002)
+    elif a.adapter:
+        model = PeftModel.from_pretrained(model, a.adapter)
+    model.train(train)
+    teacher = {}
+    if a.teacher:
+        teacher = {(r["id"], r["task"]): r for r in json.loads(a.teacher.read_text())["rows"]}
+    if train and a.objective != "ce" and not teacher:
+        p.error("distillation requires --teacher from BF16 eval on training IDs")
+    tokens = [processor.tokenizer.encode(s, add_special_tokens=False) for s in ["A", "B"]]
+    assert all(len(x) == 1 for x in tokens)
+    token_ids = [x[0] for x in tokens]
+    rows = []
+    a.out.mkdir(parents=True, exist_ok=True)
+    with torch.set_grad_enabled(train):
+        for epoch in range(a.epochs if train else 1):
+            ids = list(range(a.start, a.start + a.count))
+            if train:
+                random.Random(17 + epoch).shuffle(ids)
+            for n, i in enumerate(ids):
+                for task in ["motion", "shape"]:
+                    batch, labels = inputs(processor, i, task, device, a.first_frame)
+                    logits = model(**batch, use_cache=False, logits_to_keep=1).logits[:, -1, token_ids].float()
+                    loss = F.cross_entropy(logits, labels)
+                    margin = logits[:, 1] - logits[:, 0]
+                    if train and a.objective != "ce" and task == "motion":
+                        ref = teacher[i, task]
+                        if ref["correct"] == [True, True]:
+                            target = torch.tensor(ref["margin"], device=device)
+                            student = margin
+                            if a.objective == "paired":
+                                target, student = target.diff(), student.diff()
+                            loss = loss + 0.25 * F.smooth_l1_loss(student, target)
+                    if train:
+                        optimizer.zero_grad()
+                        loss.backward()
+                        torch.nn.utils.clip_grad_norm_([w for w in model.parameters() if w.requires_grad], 1.0)
+                        optimizer.step()
+                    rows.append(dict(id=i, task=task, correct=(logits.argmax(1) == labels).tolist(),
+                                     margin=margin.detach().tolist(), loss=loss.item()))
+                if n % 16 == 0:
+                    print(f"{a.mode} epoch {epoch+1}, source {n+1}/{len(ids)}", flush=True)
+    if train:
+        model.save_pretrained(a.out / "adapter")
+    result = {"settings": {k: str(v) if isinstance(v, Path) else v for k,v in vars(a).items()},
+              "device": device, "rows": rows}
+    (a.out / "scores.json").write_text(json.dumps(result, indent=2) + "\n")
+    for task in ["motion", "shape"]:
+        scores = [all(r["correct"]) for r in rows if r["task"] == task]
+        print(task, sum(scores), "/", len(scores))
+
+
+if __name__ == "__main__":
+    main()
