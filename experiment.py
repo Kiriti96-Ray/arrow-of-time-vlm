@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
-from peft import LoraConfig, PeftModel, get_peft_model
+from peft import LoraConfig, PeftModel, TaskType, get_peft_model
 from torch import nn
 from torch.nn import functional as F
 from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
@@ -135,7 +135,8 @@ def main():
     train = a.mode == "train"
     if train:
         layers = len(model.model.language_model.layers)
-        config = LoraConfig(r=8, lora_alpha=16, target_modules=r"model\.language_model\.layers\.(%s)\.self_attn\.(q_proj|v_proj)" %
+        config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16,
+                            target_modules=r"model\.language_model\.layers\.(%s)\.self_attn\.(q_proj|v_proj)" %
                             "|".join(map(str, range(layers-6, layers))))
         model = get_peft_model(model, config)
     elif a.adapter:
