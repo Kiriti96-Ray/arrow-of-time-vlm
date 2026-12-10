@@ -125,7 +125,7 @@ def main():
     elif a.adapter:
         model = PeftModel.from_pretrained(model, a.adapter)
     if a.packed:
-        pack_decoder(model)
+        pack_decoder(model.get_base_model() if isinstance(model, PeftModel) else model)
     model.to(device).train(train)
     if train:
         optimizer = torch.optim.AdamW([w for w in model.parameters() if w.requires_grad], lr=0.0002)
