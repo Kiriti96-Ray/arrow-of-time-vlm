@@ -13,14 +13,10 @@ from torch.nn import functional as F
 from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 from transformers.video_utils import VideoMetadata
 
+from packed_nf4 import LEVELS, pack_decoder
+
 BASE = "Qwen/Qwen2.5-VL-3B-Instruct"
 REV = "66285546d2b821cf421d4f5eb2576359d3770cd3"
-# Standard NF4 reconstruction levels. Each contiguous 64-weight block has its own scale.
-LEVELS = [-1, -.6961928, -.52507305, -.3949175, -.28444138, -.18477343,
-          -.09105004, 0, .07958030, .16093020, .24611230, .33791524,
-          .44070983, .56261700, .72295684, 1]
-
-
 def scene(i):
     rng = random.Random(i)
     circle = bool(i % 2)
@@ -101,6 +97,7 @@ def main():
     p.add_argument("--precision", choices=["bf16", "nf4"], default="nf4")
     p.add_argument("--objective", choices=["ce", "paired", "pointwise"], default="ce")
     p.add_argument("--teacher", type=Path)
+    p.add_argument("--packed", action="store_true", help="Keep decoder linear weights in 4-bit storage between matmuls")
     p.add_argument("--adapter")
     p.add_argument("--first-frame", action="store_true", help="Repeat the initial frame eight times")
     p.add_argument("--start", type=int, required=True)
@@ -114,19 +111,24 @@ def main():
     processor = AutoProcessor.from_pretrained(BASE, revision=REV)
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         BASE, revision=REV, dtype=torch.bfloat16, attn_implementation="eager")
-    if a.precision == "nf4":
+    if a.packed and a.precision != "nf4":
+        p.error("--packed requires NF4 precision")
+    if a.precision == "nf4" and not a.packed:
         nf4_roundtrip(model)
-    model.requires_grad_(False).to(device)
+    model.requires_grad_(False)
     train = a.mode == "train"
     if train:
         layers = len(model.model.language_model.layers)
         config = LoraConfig(r=8, lora_alpha=16, target_modules=r"model\.language_model\.layers\.(%s)\.self_attn\.(q_proj|v_proj)" %
                             "|".join(map(str, range(layers-6, layers))))
         model = get_peft_model(model, config)
-        optimizer = torch.optim.AdamW([w for w in model.parameters() if w.requires_grad], lr=0.0002)
     elif a.adapter:
         model = PeftModel.from_pretrained(model, a.adapter)
-    model.train(train)
+    if a.packed:
+        pack_decoder(model)
+    model.to(device).train(train)
+    if train:
+        optimizer = torch.optim.AdamW([w for w in model.parameters() if w.requires_grad], lr=0.0002)
     teacher = {}
     if a.teacher:
         teacher = {(r["id"], r["task"]): r for r in json.loads(a.teacher.read_text())["rows"]}

@@ -28,3 +28,5 @@ Decoder attention and MLP linear weights are rounded blockwise to the NF4 codebo
 Strict pair accuracy counts a source only when both directions are answered correctly. The evaluation scores retain per-source two-choice logit margins and correctness for paired comparisons. See the research plan for the real-video pilot, matched ablations and transfer protocol.
 
 Qwen model use and derivative weights are subject to the bundled [Qwen research license](LICENSE-QWEN).
+
+Add `--packed` to an NF4 command to store two weights per byte plus a float32 scale per 64 weights (4.5 bits per targeted weight). This portable implementation reconstructs one matrix at each linear call and can be slower than the reference path. Both paths use the same codebook and scale computation.
