@@ -1,0 +1,1810 @@
+{
+  "settings": {
+    "mode": "eval",
+    "precision": "nf4",
+    "objective": "ce",
+    "teacher": null,
+    "packed": false,
+    "adapter": null,
+    "first_frame": false,
+    "start": 10000,
+    "count": 64,
+    "epochs": 1,
+    "out": "runs/nf4"
+  },
+  "device": "mps",
+  "rows": [
+    {
+      "id": 10000,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.25
+      ],
+      "loss": 0.7009393572807312
+    },
+    {
+      "id": 10000,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.25,
+        1.125
+      ],
+      "loss": 0.2665395736694336
+    },
+    {
+      "id": 10001,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.125
+      ],
+      "loss": 0.6667691469192505
+    },
+    {
+      "id": 10001,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.375,
+        -1.875
+      ],
+      "loss": 0.11580726504325867
+    },
+    {
+      "id": 10002,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        0.0
+      ],
+      "loss": 0.6931471824645996
+    },
+    {
+      "id": 10002,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.0,
+        1.5
+      ],
+      "loss": 0.2573374807834625
+    },
+    {
+      "id": 10003,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        -0.25,
+        -0.125
+      ],
+      "loss": 0.7292691469192505
+    },
+    {
+      "id": 10003,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.625,
+        -1.875
+      ],
+      "loss": 0.1612098664045334
+    },
+    {
+      "id": 10004,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.625,
+        -0.625
+      ],
+      "loss": 0.7412006855010986
+    },
+    {
+      "id": 10004,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.5,
+        -0.625
+      ],
+      "loss": 0.3150569796562195
+    },
+    {
+      "id": 10005,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10005,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.125,
+        2.0
+      ],
+      "loss": 0.11987513303756714
+    },
+    {
+      "id": 10006,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.625,
+        -0.625
+      ],
+      "loss": 0.7412006855010986
+    },
+    {
+      "id": 10006,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.375,
+        -0.875
+      ],
+      "loss": 0.43578389286994934
+    },
+    {
+      "id": 10007,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.625
+      ],
+      "loss": 0.7638888359069824
+    },
+    {
+      "id": 10007,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.875,
+        1.75
+      ],
+      "loss": 0.15144965052604675
+    },
+    {
+      "id": 10008,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10008,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.625,
+        0.375
+      ],
+      "loss": 0.4759119153022766
+    },
+    {
+      "id": 10009,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10009,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -3.125,
+        -2.375
+      ],
+      "loss": 0.06596927344799042
+    },
+    {
+      "id": 10010,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10010,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.0,
+        1.0
+      ],
+      "loss": 0.31326162815093994
+    },
+    {
+      "id": 10011,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.125,
+        0.125
+      ],
+      "loss": 0.6950989961624146
+    },
+    {
+      "id": 10011,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.625,
+        -2.625
+      ],
+      "loss": 0.06993623077869415
+    },
+    {
+      "id": 10012,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.25,
+        -0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10012,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.25,
+        -0.5
+      ],
+      "loss": 0.5250082015991211
+    },
+    {
+      "id": 10013,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.5
+      ],
+      "loss": 0.7486001253128052
+    },
+    {
+      "id": 10013,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.25,
+        0.875
+      ],
+      "loss": 0.30018681287765503
+    },
+    {
+      "id": 10014,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.25,
+        -0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10014,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.375,
+        -0.5
+      ],
+      "loss": 0.4986000955104828
+    },
+    {
+      "id": 10015,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.375
+      ],
+      "loss": 0.6861001253128052
+    },
+    {
+      "id": 10015,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.25,
+        1.75
+      ],
+      "loss": 0.13021539151668549
+    },
+    {
+      "id": 10016,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.25
+      ],
+      "loss": 0.7009393572807312
+    },
+    {
+      "id": 10016,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.625,
+        1.625
+      ],
+      "loss": 0.1797446459531784
+    },
+    {
+      "id": 10017,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10017,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.25,
+        -2.375
+      ],
+      "loss": 0.0945730060338974
+    },
+    {
+      "id": 10018,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        -0.125
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10018,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.5,
+        1.625
+      ],
+      "loss": 0.19057899713516235
+    },
+    {
+      "id": 10019,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        -0.125,
+        -0.25
+      ],
+      "loss": 0.6667691469192505
+    },
+    {
+      "id": 10019,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.625,
+        -2.125
+      ],
+      "loss": 0.14628343284130096
+    },
+    {
+      "id": 10020,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.625
+      ],
+      "loss": 0.7638888359069824
+    },
+    {
+      "id": 10020,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.5,
+        -1.375
+      ],
+      "loss": 0.21341297030448914
+    },
+    {
+      "id": 10021,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10021,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.25,
+        1.5
+      ],
+      "loss": 0.22667117416858673
+    },
+    {
+      "id": 10022,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.875,
+        -1.0
+      ],
+      "loss": 0.8308531045913696
+    },
+    {
+      "id": 10022,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.25,
+        -1.125
+      ],
+      "loss": 0.4285447299480438
+    },
+    {
+      "id": 10023,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.75,
+        -0.75
+      ],
+      "loss": 0.7618709802627563
+    },
+    {
+      "id": 10023,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.125,
+        1.375
+      ],
+      "loss": 0.2532813549041748
+    },
+    {
+      "id": 10024,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        -0.125
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10024,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.625,
+        1.0
+      ],
+      "loss": 0.3709811270236969
+    },
+    {
+      "id": 10025,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        0.0
+      ],
+      "loss": 0.6931471824645996
+    },
+    {
+      "id": 10025,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.875,
+        -1.625
+      ],
+      "loss": 0.1612098664045334
+    },
+    {
+      "id": 10026,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        false
+      ],
+      "margin": [
+        0.0,
+        0.125
+      ],
+      "loss": 0.7253730893135071
+    },
+    {
+      "id": 10026,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.5,
+        0.75
+      ],
+      "loss": 0.4304739832878113
+    },
+    {
+      "id": 10027,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.125,
+        0.125
+      ],
+      "loss": 0.6950989961624146
+    },
+    {
+      "id": 10027,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.875,
+        -2.5
+      ],
+      "loss": 0.11078241467475891
+    },
+    {
+      "id": 10028,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10028,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.625,
+        -0.5
+      ],
+      "loss": 0.45138880610466003
+    },
+    {
+      "id": 10029,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10029,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.75,
+        2.0
+      ],
+      "loss": 0.14357611536979675
+    },
+    {
+      "id": 10030,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.25,
+        -0.25
+      ],
+      "loss": 0.7009393572807312
+    },
+    {
+      "id": 10030,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.5231232047080994
+    },
+    {
+      "id": 10031,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10031,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.125,
+        2.375
+      ],
+      "loss": 0.10088083148002625
+    },
+    {
+      "id": 10032,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10032,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.375,
+        1.125
+      ],
+      "loss": 0.2532813549041748
+    },
+    {
+      "id": 10033,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.125,
+        0.25
+      ],
+      "loss": 0.7292691469192505
+    },
+    {
+      "id": 10033,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.125,
+        -2.25
+      ],
+      "loss": 0.10651440173387527
+    },
+    {
+      "id": 10034,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        -0.125
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10034,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.375,
+        1.625
+      ],
+      "loss": 0.20257863402366638
+    },
+    {
+      "id": 10035,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        -0.125,
+        -0.125
+      ],
+      "loss": 0.6950989961624146
+    },
+    {
+      "id": 10035,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.125,
+        -2.375
+      ],
+      "loss": 0.10088083148002625
+    },
+    {
+      "id": 10036,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10036,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.75,
+        -0.875
+      ],
+      "loss": 0.36765778064727783
+    },
+    {
+      "id": 10037,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.625,
+        -0.625
+      ],
+      "loss": 0.7412006855010986
+    },
+    {
+      "id": 10037,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.125,
+        2.125
+      ],
+      "loss": 0.11282222718000412
+    },
+    {
+      "id": 10038,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.875,
+        -1.0
+      ],
+      "loss": 0.8308531045913696
+    },
+    {
+      "id": 10038,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.25,
+        -0.5
+      ],
+      "loss": 0.5250082015991211
+    },
+    {
+      "id": 10039,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.625,
+        -0.625
+      ],
+      "loss": 0.7412006855010986
+    },
+    {
+      "id": 10039,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.375,
+        1.375
+      ],
+      "loss": 0.22541260719299316
+    },
+    {
+      "id": 10040,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10040,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.25,
+        0.75
+      ],
+      "loss": 0.31940001249313354
+    },
+    {
+      "id": 10041,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        false
+      ],
+      "margin": [
+        0.0,
+        0.125
+      ],
+      "loss": 0.7253730893135071
+    },
+    {
+      "id": 10041,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.125,
+        -1.625
+      ],
+      "loss": 0.14628343284130096
+    },
+    {
+      "id": 10042,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        -0.125
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10042,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.375,
+        0.625
+      ],
+      "loss": 0.4759119153022766
+    },
+    {
+      "id": 10043,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10043,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.875,
+        -2.5
+      ],
+      "loss": 0.06688597053289413
+    },
+    {
+      "id": 10044,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10044,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.25,
+        -0.375
+      ],
+      "loss": 0.38752609491348267
+    },
+    {
+      "id": 10045,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10045,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.0,
+        1.625
+      ],
+      "loss": 0.15333634614944458
+    },
+    {
+      "id": 10046,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.25,
+        -0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10046,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.625,
+        -0.75
+      ],
+      "loss": 0.4077858328819275
+    },
+    {
+      "id": 10047,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10047,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.0,
+        1.75
+      ],
+      "loss": 0.14357611536979675
+    },
+    {
+      "id": 10048,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.25
+      ],
+      "loss": 0.7009393572807312
+    },
+    {
+      "id": 10048,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.875,
+        1.375
+      ],
+      "loss": 0.18404385447502136
+    },
+    {
+      "id": 10049,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        0.25,
+        0.375
+      ],
+      "loss": 0.7370312809944153
+    },
+    {
+      "id": 10049,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.375,
+        -2.25
+      ],
+      "loss": 0.0945730060338974
+    },
+    {
+      "id": 10050,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        -0.125,
+        -0.125
+      ],
+      "loss": 0.6950989961624146
+    },
+    {
+      "id": 10050,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.375,
+        0.5
+      ],
+      "loss": 0.4986000955104828
+    },
+    {
+      "id": 10051,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        -0.125,
+        -0.125
+      ],
+      "loss": 0.6950989961624146
+    },
+    {
+      "id": 10051,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -1.875,
+        -1.875
+      ],
+      "loss": 0.14267508685588837
+    },
+    {
+      "id": 10052,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.625
+      ],
+      "loss": 0.7638888359069824
+    },
+    {
+      "id": 10052,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.625,
+        -0.75
+      ],
+      "loss": 0.4077858328819275
+    },
+    {
+      "id": 10053,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.5
+      ],
+      "loss": 0.7240769863128662
+    },
+    {
+      "id": 10053,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.375,
+        1.5
+      ],
+      "loss": 0.21341297030448914
+    },
+    {
+      "id": 10054,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -1.0,
+        -1.0
+      ],
+      "loss": 0.8132616281509399
+    },
+    {
+      "id": 10054,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.375,
+        -0.75
+      ],
+      "loss": 0.45499712228775024
+    },
+    {
+      "id": 10055,
+      "task": "motion",
+      "path": "line",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.625,
+        -0.625
+      ],
+      "loss": 0.7412006855010986
+    },
+    {
+      "id": 10055,
+      "task": "shape",
+      "path": "line",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.75,
+        2.125
+      ],
+      "loss": 0.13652321696281433
+    },
+    {
+      "id": 10056,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        0.0
+      ],
+      "loss": 0.6931471824645996
+    },
+    {
+      "id": 10056,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.375,
+        1.0
+      ],
+      "loss": 0.41819241642951965
+    },
+    {
+      "id": 10057,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10057,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.375,
+        -2.375
+      ],
+      "loss": 0.08893944323062897
+    },
+    {
+      "id": 10058,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        false,
+        true
+      ],
+      "margin": [
+        0.0,
+        0.0
+      ],
+      "loss": 0.6931471824645996
+    },
+    {
+      "id": 10058,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.0,
+        1.5
+      ],
+      "loss": 0.2573374807834625
+    },
+    {
+      "id": 10059,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        0.125,
+        0.0
+      ],
+      "loss": 0.6628730893135071
+    },
+    {
+      "id": 10059,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -2.5,
+        -2.125
+      ],
+      "loss": 0.09585598111152649
+    },
+    {
+      "id": 10060,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10060,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.5,
+        -0.375
+      ],
+      "loss": 0.4986000955104828
+    },
+    {
+      "id": 10061,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10061,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        2.125,
+        1.625
+      ],
+      "loss": 0.14628343284130096
+    },
+    {
+      "id": 10062,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.7106232047080994
+    },
+    {
+      "id": 10062,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        -0.375,
+        -0.375
+      ],
+      "loss": 0.5231232047080994
+    },
+    {
+      "id": 10063,
+      "task": "motion",
+      "path": "loop",
+      "correct": [
+        true,
+        false
+      ],
+      "margin": [
+        -0.5,
+        -0.375
+      ],
+      "loss": 0.6861001253128052
+    },
+    {
+      "id": 10063,
+      "task": "shape",
+      "path": "loop",
+      "correct": [
+        true,
+        true
+      ],
+      "margin": [
+        1.5,
+        1.25
+      ],
+      "loss": 0.22667117416858673
+    }
+  ]
+}

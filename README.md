@@ -2,7 +2,11 @@
 
 A reproducible experiment on how decoder weight precision affects motion-direction judgments in Qwen2.5-VL-3B-Instruct. The input is video plus a natural-language question. Each source has a forward and reversed version, a motion question whose answer flips, and a shape question whose answer stays fixed.
 
-[Research plan](PLAN.md) · [Base model](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
+[Trained adapter](https://huggingface.co/Kiriti-Ray/arrow-of-time-vlm) · [Held-out scores](results/README.md) · [Research plan](PLAN.md) · [Base model](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
+
+## Pilot result
+
+On 64 held-out generated scenes, the BF16 base answered both motion directions correctly for 6 pairs, the NF4 base for 7, and the NF4 paired adapter for 4. All three solved both shape questions on all 64 pairs. The observed paired change from the NF4 base to the trained adapter was −4.7 percentage points (source-bootstrap 95% interval −10.9 to +1.6). The experiment does not support a quantization-specific recovery claim. Only 7/64 training motion pairs qualified for the teacher loss.
 
 ## Reproduce the synthetic pilot
 
@@ -36,7 +40,7 @@ Add `--packed` to an NF4 command to store two weights per byte plus a float32 sc
 `predict.py` accepts an animated GIF or a directory of PNG/JPEG frames sorted by filename. It samples eight frames and scores the two supplied answers. Use zero-padded filenames in a frame directory.
 
 ```bash
-python predict.py clip.gif 'Which way does the object move?' left right --adapter Kiriti-Ray/arrow-of-time-vlm
+python predict.py examples/clockwise.gif 'Which shape is moving?' circle square --adapter Kiriti-Ray/arrow-of-time-vlm
 ```
 
 Run `bash run_pilot.sh` for the ordinary NF4 adapter and static-frame control alongside the main pilot. Once it finishes, `bash run_ablations.sh` fits the NF4 pointwise and BF16 adapter controls. Both scripts accept a Python interpreter path through `PYTHON_BIN`.
