@@ -64,6 +64,18 @@ def nf4_roundtrip(model):
                 block.copy_((levels[indices] * scale).reshape(-1))
 
 
+def video_prompt(processor, clips, question, fps):
+    prompt = processor.apply_chat_template([{"role": "user", "content": [
+        {"type": "video"}, {"type": "text", "text": question}]}],
+        tokenize=False, add_generation_prompt=True)
+    meta = [VideoMetadata(total_num_frames=len(c), fps=fps, frames_indices=list(range(len(c)))) for c in clips]
+    data = processor(text=[prompt] * len(clips), videos=clips, video_metadata=meta,
+                     do_sample_frames=False, size={"shortest_edge": 112**2, "longest_edge": 112**2},
+                     cap_pixels_per_frame=False,
+                     return_tensors="pt")
+    return data
+
+
 def inputs(processor, i, question_type, device, first_frame=False):
     frames, directions, shape = scene(i)
     if question_type == "motion":
@@ -77,17 +89,10 @@ def inputs(processor, i, question_type, device, first_frame=False):
     if (i // 4) % 2:
         choices.reverse()
     question += f" A: {choices[0]}. B: {choices[1]}. Answer with A or B."
-    prompt = processor.apply_chat_template([{"role": "user", "content": [
-        {"type": "video"}, {"type": "text", "text": question}]}],
-        tokenize=False, add_generation_prompt=True)
     clips = [frames, frames[::-1].copy()]
     if first_frame:
         clips = [np.repeat(clip[:1], 8, axis=0) for clip in clips]
-    meta = [VideoMetadata(total_num_frames=8, fps=4, frames_indices=list(range(8))) for _ in clips]
-    data = processor(text=[prompt, prompt], videos=clips, video_metadata=meta,
-                     do_sample_frames=False, size={"shortest_edge": 112**2, "longest_edge": 112**2},
-                     cap_pixels_per_frame=False,
-                     return_tensors="pt")
+    data = video_prompt(processor, clips, question, fps=4)
     return data.to(device), torch.tensor([choices.index(c) for c in correct], device=device)
 
 

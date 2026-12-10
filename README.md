@@ -30,3 +30,11 @@ Strict pair accuracy counts a source only when both directions are answered corr
 Qwen model use and derivative weights are subject to the bundled [Qwen research license](LICENSE-QWEN).
 
 Add `--packed` to an NF4 command to store two weights per byte plus a float32 scale per 64 weights (4.5 bits per targeted weight). This portable implementation reconstructs one matrix at each linear call and can be slower than the reference path. Both paths use the same codebook and scale computation.
+
+## Try a clip
+
+`predict.py` accepts an animated GIF or a directory of PNG/JPEG frames sorted by filename. It samples eight frames and scores the two supplied answers. Use zero-padded filenames in a frame directory.
+
+```bash
+python predict.py clip.gif 'Which way does the object move?' left right --adapter Kiriti-Ray/arrow-of-time-vlm
+```
