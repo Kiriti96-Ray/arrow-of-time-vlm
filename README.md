@@ -19,7 +19,7 @@ python analyze.py runs/bf16/scores.json runs/nf4/scores.json
 python analyze.py runs/nf4/scores.json runs/tuned/scores.json
 ```
 
-Use `--objective ce` for ordinary supervised tuning or `--objective pointwise --teacher runs/teacher/scores.json` for per-clip margin distillation. The same examples, optimizer and parameter budget apply. Add `--first-frame` to an evaluation to repeat each clip's first frame in place of motion. The deterministic generator places one object on a plain background. Initial position can be predictive, so even perfect accuracy would need a static-frame control and testing on natural videos.
+Use `--objective ce` for ordinary supervised tuning or `--objective pointwise --teacher runs/teacher/scores.json` for per-clip margin distillation. The same examples, optimizer and parameter budget apply. Add `--first-frame` to an evaluation to repeat each clip's first frame in place of motion. The deterministic generator places one object on a plain background. Half the balanced scenes follow a closed loop whose forward and reverse versions share both endpoints. Initial position can be predictive for the straight-line scenes, so even perfect accuracy would need a static-frame control and testing on natural videos.
 
 ## Quantization and adapter use
 

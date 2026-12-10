@@ -6,7 +6,7 @@ Rounding the decoder's weights to NF4 levels may change the model's sensitivity 
 
 ## Stage 1 — Synthetic feasibility
 
-Generate eight frames of one shape moving horizontally or vertically. Use the exact same frames in reverse for the second clip. Counterbalance answer-choice order across scenes. Score a motion question and an invariant shape question on every pair. Fit rank-8 query/value adapters on the last six decoder layers. Keep the vision encoder frozen. Save the source-level responses and adapter, and reload the adapter for held-out evaluation. The local reference implementation reconstructs NF4 values into BF16; it tests precision effects and makes no claim about deployment memory.
+Generate eight frames of one shape moving horizontally, vertically or around a closed loop. Use the exact same frames in reverse for the second clip. Counterbalance answer-choice order across scenes. Score a motion question and an invariant shape question on every pair. Fit rank-8 query/value adapters on the last six decoder layers. Keep the vision encoder frozen. Save the source-level responses and adapter, and reload the adapter for held-out evaluation. The local reference implementation reconstructs NF4 values into BF16; it tests precision effects and makes no claim about deployment memory.
 
 ## Stage 2 — Confirmatory pilot on real video
 

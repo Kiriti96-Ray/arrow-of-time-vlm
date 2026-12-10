@@ -30,15 +30,24 @@ def scene(i):
     radius = rng.randrange(9, 18)
     cross = rng.randrange(32, 82)
     start, end = rng.randrange(18, 27), rng.randrange(85, 95)
+    directions = ("up", "down") if vertical else ("left", "right")
+    positions = [(cross, x) if vertical else (x, cross) for x in np.linspace(start, end, 8)]
+    if (i // 8) % 2:
+        # Same first and last image in both directions: endpoint cues cannot solve these pairs.
+        center = (rng.randrange(47, 65), rng.randrange(47, 65))
+        orbit = rng.randrange(23, 30)
+        phase = rng.uniform(0, 2 * np.pi)
+        angles = phase + np.arange(7) * (2 * np.pi / 7)
+        positions = [(center[0] + orbit * np.cos(t), center[1] + orbit * np.sin(t)) for t in angles]
+        positions.append(positions[0])
+        directions = ("counterclockwise", "clockwise")
     frames = []
-    for x in np.linspace(start, end, 8):
+    for cx, cy in positions:
         image = Image.new("RGB", (112, 112), backdrop)
         draw = ImageDraw.Draw(image)
-        cx, cy = (cross, x) if vertical else (x, cross)
         box = (cx - radius, cy - radius, cx + radius, cy + radius)
         (draw.ellipse if circle else draw.rectangle)(box, fill=fill)
         frames.append(np.asarray(image))
-    directions = ("up", "down") if vertical else ("left", "right")
     return np.stack(frames), directions, ("circle" if circle else "square")
 
 
@@ -152,7 +161,7 @@ def main():
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_([w for w in model.parameters() if w.requires_grad], 1.0)
                         optimizer.step()
-                    rows.append(dict(id=i, task=task, correct=(logits.argmax(1) == labels).tolist(),
+                    rows.append(dict(id=i, task=task, path="loop" if (i // 8) % 2 else "line", correct=(logits.argmax(1) == labels).tolist(),
                                      margin=margin.detach().tolist(), loss=loss.item()))
                 if n % 16 == 0:
                     print(f"{a.mode} epoch {epoch+1}, source {n+1}/{len(ids)}", flush=True)
