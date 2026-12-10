@@ -38,3 +38,5 @@ Add `--packed` to an NF4 command to store two weights per byte plus a float32 sc
 ```bash
 python predict.py clip.gif 'Which way does the object move?' left right --adapter Kiriti-Ray/arrow-of-time-vlm
 ```
+
+Run `bash run_pilot.sh` for the ordinary NF4 adapter and static-frame control alongside the main pilot. Once it finishes, `bash run_ablations.sh` fits the NF4 pointwise and BF16 adapter controls. Both scripts accept a Python interpreter path through `PYTHON_BIN`.
