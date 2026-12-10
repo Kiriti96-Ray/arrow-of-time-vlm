@@ -1,0 +1,97 @@
+{
+  "sources": 390,
+  "systems": {
+    "bf16": {
+      "label": "BF16 base, video only",
+      "pairs_correct": 20,
+      "sources": 390,
+      "pair_accuracy_pct": 5.128205128205128,
+      "clip_accuracy_pct": 49.871794871794876,
+      "mean_loss": 0.7440200073596759
+    },
+    "nf4": {
+      "label": "NF4 reference base, video only",
+      "pairs_correct": 19,
+      "sources": 390,
+      "pair_accuracy_pct": 4.871794871794872,
+      "clip_accuracy_pct": 50.51282051282051,
+      "mean_loss": 0.7323074739712935
+    },
+    "first_frame": {
+      "label": "NF4 base, first frame repeated",
+      "pairs_correct": 20,
+      "sources": 390,
+      "pair_accuracy_pct": 5.128205128205128,
+      "clip_accuracy_pct": 48.333333333333336,
+      "mean_loss": 0.7339335129811213
+    },
+    "v1": {
+      "label": "Published v1 adapter",
+      "pairs_correct": 18,
+      "sources": 390,
+      "pair_accuracy_pct": 4.615384615384616,
+      "clip_accuracy_pct": 51.02564102564102,
+      "mean_loss": 0.8711781766934272
+    },
+    "track_lora": {
+      "label": "NF4 track-conditioned LoRA",
+      "pairs_correct": 16,
+      "sources": 390,
+      "pair_accuracy_pct": 4.102564102564102,
+      "clip_accuracy_pct": 47.94871794871795,
+      "mean_loss": 1.2711218545070062
+    },
+    "bf16_track_lora": {
+      "label": "BF16 track-conditioned LoRA",
+      "pairs_correct": 29,
+      "sources": 390,
+      "pair_accuracy_pct": 7.435897435897436,
+      "clip_accuracy_pct": 48.333333333333336,
+      "mean_loss": 1.4093407414280452
+    }
+  },
+  "contrasts": {
+    "bf16_to_nf4": {
+      "change_pp": -0.2564102564102564,
+      "ci95_pp": [
+        -3.08,
+        2.56
+      ]
+    },
+    "first_frame_to_nf4": {
+      "change_pp": -0.2564102564102564,
+      "ci95_pp": [
+        -3.08,
+        2.56
+      ]
+    },
+    "nf4_to_v1": {
+      "change_pp": -0.2564102564102564,
+      "ci95_pp": [
+        -2.82,
+        2.31
+      ]
+    },
+    "nf4_to_track_lora": {
+      "change_pp": -0.7692307692307693,
+      "ci95_pp": [
+        -3.85,
+        2.31
+      ]
+    },
+    "bf16_to_bf16_track_lora": {
+      "change_pp": 2.307692307692308,
+      "ci95_pp": [
+        -1.03,
+        5.64
+      ]
+    },
+    "bf16_track_lora_to_track_lora": {
+      "change_pp": -3.3333333333333335,
+      "ci95_pp": [
+        -6.67,
+        0.0
+      ]
+    }
+  }
+}

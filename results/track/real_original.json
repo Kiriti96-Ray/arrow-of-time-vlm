@@ -1,0 +1,324 @@
+[
+  {
+    "sequence": "boat",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      null,
+      null
+    ]
+  },
+  {
+    "sequence": "car-roundabout",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "left",
+      "left"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "right",
+      "left"
+    ]
+  },
+  {
+    "sequence": "car-shadow",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "sequence": "car-turn",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      "right",
+      "left"
+    ]
+  },
+  {
+    "sequence": "dance-jump",
+    "choices": [
+      "down",
+      "up"
+    ],
+    "labels": [
+      "up",
+      "down"
+    ],
+    "answers": [
+      "down",
+      "down"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      "down",
+      "up"
+    ]
+  },
+  {
+    "sequence": "dance-twirl",
+    "choices": [
+      "up",
+      "down"
+    ],
+    "labels": [
+      "down",
+      "up"
+    ],
+    "answers": [
+      "down",
+      "down"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "down",
+      "up"
+    ]
+  },
+  {
+    "sequence": "dog-agility",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "sequence": "drift-chicane",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "labels": [
+      "right",
+      "left"
+    ],
+    "answers": [
+      "left",
+      "left"
+    ],
+    "correct": [
+      false,
+      true
+    ],
+    "geometry": [
+      "right",
+      "left"
+    ]
+  },
+  {
+    "sequence": "drift-straight",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "left",
+      "left"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "sequence": "goat",
+    "choices": [
+      "left",
+      "right"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "left",
+      "left"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      null,
+      null
+    ]
+  },
+  {
+    "sequence": "parkour",
+    "choices": [
+      "down",
+      "up"
+    ],
+    "labels": [
+      "down",
+      "up"
+    ],
+    "answers": [
+      "down",
+      "down"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "down",
+      "up"
+    ]
+  },
+  {
+    "sequence": "rallye",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "right",
+      "left"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "right",
+      "left"
+    ]
+  },
+  {
+    "sequence": "rollerblade",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "right",
+      "left"
+    ],
+    "answers": [
+      "right",
+      "right"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "right",
+      "left"
+    ]
+  },
+  {
+    "sequence": "soccerball",
+    "choices": [
+      "right",
+      "left"
+    ],
+    "labels": [
+      "left",
+      "right"
+    ],
+    "answers": [
+      "left",
+      "left"
+    ],
+    "correct": [
+      true,
+      false
+    ],
+    "geometry": [
+      "left",
+      "right"
+    ]
+  }
+]

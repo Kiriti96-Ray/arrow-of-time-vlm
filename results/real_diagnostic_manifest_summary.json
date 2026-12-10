@@ -1,0 +1,23 @@
+{
+  "total_sources": 314,
+  "by_dataset": {
+    "vlm4d": 219,
+    "tempcompass": 95
+  },
+  "by_stratum": {
+    "davis": 137,
+    "ego4d": 32,
+    "youtube-vos": 50,
+    "tempcompass_attribute_change": 44,
+    "tempcompass_direction": 51
+  },
+  "by_pair_type": {
+    "towards the camera/away from the camera": 18,
+    "left/right": 173,
+    "up/down": 3,
+    "counterclockwise/clockwise": 25,
+    "tc_attribute_change": 44,
+    "tc_direction": 51
+  },
+  "with_invariant": 71
+}

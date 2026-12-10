@@ -1,0 +1,384 @@
+{
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "torch_version": "2.13.0",
+  "frames": 8,
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "warmup": 3,
+  "iters": 15,
+  "conditions": {
+    "bf16": {
+      "condition": "bf16",
+      "backend": "bf16",
+      "track_conditioned": false,
+      "device": "mps",
+      "torch_version": "2.13.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "storage_mib": {
+        "total_model": 7161.375640869141,
+        "decoder_linear": 5292.17578125,
+        "adapter": 0.0,
+        "vision_and_other": 1869.1998596191406
+      },
+      "storage_bytes": {
+        "total_model": 7509246624,
+        "decoder_linear": 5549248512,
+        "adapter": 0,
+        "vision_and_other": 1959998112
+      },
+      "load_memory": {
+        "allocated_mib": 7161.38037109375,
+        "driver_mib": 7600.453125
+      },
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "frames": 8,
+          "median_ms": 92.15162508189678,
+          "iqr_ms": 0.847354531288147,
+          "mean_ms": 92.30380258522928,
+          "std_ms": 0.7942937673453307,
+          "min_ms": 91.36341605335474,
+          "max_ms": 94.2994998767972,
+          "ms_per_clip_median": 92.15162508189678,
+          "post_forward_memory": {
+            "allocated_mib": 7162.657470703125,
+            "driver_mib": 7618.828125
+          },
+          "logits": [
+            [
+              27.25,
+              27.5
+            ]
+          ]
+        },
+        "2": {
+          "batch_size": 2,
+          "frames": 8,
+          "median_ms": 139.93779104202986,
+          "iqr_ms": 0.8367494447156787,
+          "mean_ms": 139.89031657887003,
+          "std_ms": 0.5277530106848072,
+          "min_ms": 138.95137491635978,
+          "max_ms": 140.65266610123217,
+          "ms_per_clip_median": 69.96889552101493,
+          "post_forward_memory": {
+            "allocated_mib": 7163.815673828125,
+            "driver_mib": 7627.890625
+          },
+          "logits": [
+            [
+              27.25,
+              27.5
+            ],
+            [
+              27.125,
+              27.375
+            ]
+          ]
+        }
+      }
+    },
+    "nf4": {
+      "condition": "nf4",
+      "backend": "nf4_roundtrip",
+      "track_conditioned": false,
+      "device": "mps",
+      "torch_version": "2.13.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "storage_mib": {
+        "total_model": 7161.375640869141,
+        "decoder_linear": 5292.17578125,
+        "adapter": 0.0,
+        "vision_and_other": 1869.1998596191406
+      },
+      "storage_bytes": {
+        "total_model": 7509246624,
+        "decoder_linear": 5549248512,
+        "adapter": 0,
+        "vision_and_other": 1959998112
+      },
+      "load_memory": {
+        "allocated_mib": 7161.38037109375,
+        "driver_mib": 7600.453125
+      },
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "frames": 8,
+          "median_ms": 92.63437520712614,
+          "iqr_ms": 1.2408331967890263,
+          "mean_ms": 92.9152721228699,
+          "std_ms": 0.9237714519785971,
+          "min_ms": 91.66729100979865,
+          "max_ms": 94.66033312492073,
+          "ms_per_clip_median": 92.63437520712614,
+          "post_forward_memory": {
+            "allocated_mib": 7162.657470703125,
+            "driver_mib": 7618.828125
+          },
+          "logits": [
+            [
+              27.875,
+              28.125
+            ]
+          ]
+        },
+        "2": {
+          "batch_size": 2,
+          "frames": 8,
+          "median_ms": 140.9573331475258,
+          "iqr_ms": 1.2214994058012962,
+          "mean_ms": 141.0412943766763,
+          "std_ms": 0.6641861972549422,
+          "min_ms": 140.0037498679012,
+          "max_ms": 141.9239160604775,
+          "ms_per_clip_median": 70.4786665737629,
+          "post_forward_memory": {
+            "allocated_mib": 7163.815673828125,
+            "driver_mib": 7627.890625
+          },
+          "logits": [
+            [
+              27.875,
+              28.125
+            ],
+            [
+              27.625,
+              27.875
+            ]
+          ]
+        }
+      }
+    },
+    "packed": {
+      "condition": "packed",
+      "backend": "packed_nf4",
+      "track_conditioned": false,
+      "device": "mps",
+      "torch_version": "2.13.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "storage_mib": {
+        "total_model": 3357.7660217285156,
+        "decoder_linear": 1488.566162109375,
+        "adapter": 0.0,
+        "vision_and_other": 1869.1998596191406
+      },
+      "storage_bytes": {
+        "total_model": 3520872864,
+        "decoder_linear": 1560874752,
+        "adapter": 0,
+        "vision_and_other": 1959998112
+      },
+      "load_memory": {
+        "allocated_mib": 3357.81689453125,
+        "driver_mib": 3464.453125
+      },
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "frames": 8,
+          "median_ms": 385.28241706080735,
+          "iqr_ms": 1.265104510821402,
+          "mean_ms": 385.1810583223899,
+          "std_ms": 1.020896659726316,
+          "min_ms": 383.63387482240796,
+          "max_ms": 387.0196659117937,
+          "ms_per_clip_median": 385.28241706080735,
+          "post_forward_memory": {
+            "allocated_mib": 3359.093994140625,
+            "driver_mib": 4515.828125
+          },
+          "logits": [
+            [
+              27.875,
+              28.125
+            ]
+          ]
+        },
+        "2": {
+          "batch_size": 2,
+          "frames": 8,
+          "median_ms": 432.12687503546476,
+          "iqr_ms": 1.3785000192001462,
+          "mean_ms": 432.7145056022952,
+          "std_ms": 1.828322597900112,
+          "min_ms": 430.8078340254724,
+          "max_ms": 438.07816598564386,
+          "ms_per_clip_median": 216.06343751773238,
+          "post_forward_memory": {
+            "allocated_mib": 3360.942626953125,
+            "driver_mib": 4515.890625
+          },
+          "logits": [
+            [
+              27.875,
+              28.125
+            ],
+            [
+              27.625,
+              27.875
+            ]
+          ]
+        }
+      }
+    },
+    "nf4_track": {
+      "condition": "nf4_track",
+      "backend": "nf4_roundtrip",
+      "track_conditioned": true,
+      "device": "mps",
+      "torch_version": "2.13.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "storage_mib": {
+        "total_model": 7162.547515869141,
+        "decoder_linear": 5292.17578125,
+        "adapter": 1.171875,
+        "vision_and_other": 1869.1998596191406
+      },
+      "storage_bytes": {
+        "total_model": 7510475424,
+        "decoder_linear": 5549248512,
+        "adapter": 1228800,
+        "vision_and_other": 1959998112
+      },
+      "load_memory": {
+        "allocated_mib": 7162.55224609375,
+        "driver_mib": 7600.453125
+      },
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "frames": 8,
+          "median_ms": 102.42424998432398,
+          "iqr_ms": 0.6894584512338042,
+          "mean_ms": 102.32088615496953,
+          "std_ms": 0.421432270368144,
+          "min_ms": 101.75050003454089,
+          "max_ms": 103.10166701674461,
+          "ms_per_clip_median": 102.42424998432398,
+          "post_forward_memory": {
+            "allocated_mib": 7163.8310546875,
+            "driver_mib": 7627.828125
+          },
+          "logits": [
+            [
+              16.847675323486328,
+              27.027324676513672
+            ]
+          ]
+        },
+        "2": {
+          "batch_size": 2,
+          "frames": 8,
+          "median_ms": 170.37945799529552,
+          "iqr_ms": 2.7305204421281815,
+          "mean_ms": 170.18579179421067,
+          "std_ms": 2.1282543165178938,
+          "min_ms": 166.79637506604195,
+          "max_ms": 175.16062478534877,
+          "ms_per_clip_median": 85.18972899764776,
+          "post_forward_memory": {
+            "allocated_mib": 7165.63916015625,
+            "driver_mib": 7627.890625
+          },
+          "logits": [
+            [
+              16.847675323486328,
+              27.027324676513672
+            ],
+            [
+              21.277324676513672,
+              14.160176277160645
+            ]
+          ]
+        }
+      }
+    },
+    "packed_track": {
+      "condition": "packed_track",
+      "backend": "packed_nf4",
+      "track_conditioned": true,
+      "device": "mps",
+      "torch_version": "2.13.0",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "storage_mib": {
+        "total_model": 3358.9378967285156,
+        "decoder_linear": 1488.566162109375,
+        "adapter": 1.171875,
+        "vision_and_other": 1869.1998596191406
+      },
+      "storage_bytes": {
+        "total_model": 3522101664,
+        "decoder_linear": 1560874752,
+        "adapter": 1228800,
+        "vision_and_other": 1959998112
+      },
+      "load_memory": {
+        "allocated_mib": 3358.98876953125,
+        "driver_mib": 3472.4375
+      },
+      "batches": {
+        "1": {
+          "batch_size": 1,
+          "frames": 8,
+          "median_ms": 394.3199999630451,
+          "iqr_ms": 2.0460004452615976,
+          "mean_ms": 395.1438831941535,
+          "std_ms": 2.247655593365898,
+          "min_ms": 392.64983288012445,
+          "max_ms": 401.6679162159562,
+          "ms_per_clip_median": 394.3199999630451,
+          "post_forward_memory": {
+            "allocated_mib": 3360.267578125,
+            "driver_mib": 4515.859375
+          },
+          "logits": [
+            [
+              16.847675323486328,
+              27.027324676513672
+            ]
+          ]
+        },
+        "2": {
+          "batch_size": 2,
+          "frames": 8,
+          "median_ms": 488.99641586467624,
+          "iqr_ms": 12.97031354624778,
+          "mean_ms": 487.3251138410221,
+          "std_ms": 8.496016363378434,
+          "min_ms": 474.0180419757962,
+          "max_ms": 499.84716693870723,
+          "ms_per_clip_median": 244.49820793233812,
+          "post_forward_memory": {
+            "allocated_mib": 3362.07568359375,
+            "driver_mib": 4515.921875
+          },
+          "logits": [
+            [
+              16.847675323486328,
+              27.027324676513672
+            ],
+            [
+              21.277324676513672,
+              14.160176277160645
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "equivalence": {
+    "nf4_vs_packed": {
+      "1": 0.0,
+      "2": 0.0
+    },
+    "nf4_track_vs_packed_track": {
+      "1": 0.0,
+      "2": 0.0
+    }
+  }
+}

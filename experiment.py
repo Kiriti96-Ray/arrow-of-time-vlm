@@ -14,6 +14,8 @@ from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 from transformers.video_utils import VideoMetadata
 
 from packed_nf4 import LEVELS, pack_decoder
+from tracking import track_prompt
+from motion_head import add_residual, load_head
 
 BASE = "Qwen/Qwen2.5-VL-3B-Instruct"
 REV = "66285546d2b821cf421d4f5eb2576359d3770cd3"
@@ -65,18 +67,21 @@ def nf4_roundtrip(model):
 
 
 def video_prompt(processor, clips, question, fps):
-    prompt = processor.apply_chat_template([{"role": "user", "content": [
-        {"type": "video"}, {"type": "text", "text": question}]}],
-        tokenize=False, add_generation_prompt=True)
+    questions = [question] * len(clips) if isinstance(question, str) else question
+    if len(questions) != len(clips):
+        raise ValueError("Each clip needs one prompt")
+    prompts = [processor.apply_chat_template([{"role": "user", "content": [
+        {"type": "video"}, {"type": "text", "text": q}]}],
+        tokenize=False, add_generation_prompt=True) for q in questions]
     meta = [VideoMetadata(total_num_frames=len(c), fps=fps, frames_indices=list(range(len(c)))) for c in clips]
-    data = processor(text=[prompt] * len(clips), videos=clips, video_metadata=meta,
+    data = processor(text=prompts, padding=True, videos=clips, video_metadata=meta,
                      do_sample_frames=False, size={"shortest_edge": 112**2, "longest_edge": 112**2},
                      cap_pixels_per_frame=False,
                      return_tensors="pt")
     return data
 
 
-def inputs(processor, i, question_type, device, first_frame=False):
+def inputs(processor, i, question_type, device, first_frame=False, with_track=False):
     frames, directions, shape = scene(i)
     if question_type == "motion":
         question = "In which direction does the shape move across the screen?"
@@ -92,6 +97,8 @@ def inputs(processor, i, question_type, device, first_frame=False):
     clips = [frames, frames[::-1].copy()]
     if first_frame:
         clips = [np.repeat(clip[:1], 8, axis=0) for clip in clips]
+    if with_track:
+        question = [track_prompt(clip).strip() + " " + question for clip in clips]
     data = video_prompt(processor, clips, question, fps=4)
     return data.to(device), torch.tensor([choices.index(c) for c in correct], device=device)
 
@@ -100,20 +107,24 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=["eval", "train"])
     p.add_argument("--precision", choices=["bf16", "nf4"], default="nf4")
-    p.add_argument("--objective", choices=["ce", "paired", "pointwise"], default="ce")
+    p.add_argument("--objective", choices=["ce", "paired", "pointwise", "label-pair"], default="ce")
     p.add_argument("--teacher", type=Path)
     p.add_argument("--packed", action="store_true", help="Keep decoder linear weights in 4-bit storage between matmuls")
     p.add_argument("--adapter")
+    p.add_argument("--motion-head", help="Optional fitted residual for supported direction choices")
+    p.add_argument("--track", action="store_true", help="Include pixel-estimated centers in chronological order")
     p.add_argument("--first-frame", action="store_true", help="Repeat the initial frame eight times")
     p.add_argument("--start", type=int, required=True)
     p.add_argument("--count", type=int, required=True)
     p.add_argument("--epochs", type=int, default=1)
+    p.add_argument("--seed", type=int, default=17)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    torch.manual_seed(17)
+    torch.manual_seed(a.seed)
     torch.set_num_threads(8)
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     processor = AutoProcessor.from_pretrained(BASE, revision=REV)
+    processor.tokenizer.padding_side = "left"
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
         BASE, revision=REV, dtype=torch.bfloat16, attn_implementation="eager")
     if a.packed and a.precision != "nf4":
@@ -137,25 +148,38 @@ def main():
     teacher = {}
     if a.teacher:
         teacher = {(r["id"], r["task"]): r for r in json.loads(a.teacher.read_text())["rows"]}
-    if train and a.objective != "ce" and not teacher:
+    if train and a.objective in {"paired", "pointwise"} and not teacher:
         p.error("distillation requires --teacher from BF16 eval on training IDs")
     tokens = [processor.tokenizer.encode(s, add_special_tokens=False) for s in ["A", "B"]]
     assert all(len(x) == 1 for x in tokens)
     token_ids = [x[0] for x in tokens]
+    head = load_head(a.motion_head) if a.motion_head else None
+    if head is not None and train:
+        p.error("Fit the motion head separately using frozen training-split scores")
     rows = []
     a.out.mkdir(parents=True, exist_ok=True)
     with torch.set_grad_enabled(train):
         for epoch in range(a.epochs if train else 1):
             ids = list(range(a.start, a.start + a.count))
             if train:
-                random.Random(17 + epoch).shuffle(ids)
+                random.Random(a.seed + epoch).shuffle(ids)
             for n, i in enumerate(ids):
                 for task in ["motion", "shape"]:
-                    batch, labels = inputs(processor, i, task, device, a.first_frame)
+                    batch, labels = inputs(processor, i, task, device, a.first_frame, a.track)
                     logits = model(**batch, use_cache=False, logits_to_keep=1).logits[:, -1, token_ids].float()
+                    if head is not None and task == "motion":
+                        video, directions, _ = scene(i)
+                        clips = [video, video[::-1]]
+                        if a.first_frame:
+                            clips = [np.repeat(c[:1], 8, axis=0) for c in clips]
+                        choices = directions[::-1] if (i // 4) % 2 else directions
+                        logits = add_residual(logits, clips, choices, head)
                     loss = F.cross_entropy(logits, labels)
                     margin = logits[:, 1] - logits[:, 0]
-                    if train and a.objective != "ce" and task == "motion":
+                    if train and a.objective == "label-pair" and task == "motion":
+                        signed_gap = (margin[0] - margin[1]) * (2 * labels[0] - 1)
+                        loss = loss + 0.25 * F.softplus(2.0 - signed_gap)
+                    if train and a.objective in {"paired", "pointwise"} and task == "motion":
                         ref = teacher[i, task]
                         if ref["correct"] == [True, True]:
                             target = torch.tensor(ref["margin"], device=device)
